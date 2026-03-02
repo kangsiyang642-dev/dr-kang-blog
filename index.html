@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Kang Si Yeon | Creative Blog</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #764ba2;
+    --bg: #f8f9fa;
+    --text: #222;
+    --card: white;
+}
+
+body.dark {
+    --bg: #121212;
+    --text: #f5f5f5;
+    --card: #1e1e1e;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: 0.3s;
+}
+
+header {
+    background: linear-gradient(135deg, #111, #3a3a3a);
+    color: white;
+    padding: 20px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+}
+
+nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+.toggle-btn {
+    background: white;
+    border: none;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 20px;
+}
+
+.hero {
+    height: 70vh;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero h2 {
+    font-size: 42px;
+    font-family: 'Playfair Display', serif;
+}
+
+.blog {
+    padding: 60px 10%;
+}
+
+.post-card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.comment-section {
+    margin-top: 20px;
+}
+
+.comment-section input,
+.comment-section textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+.comment-section button {
+    padding: 8px 15px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+}
+
+.comments-list {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.newsletter {
+    padding: 60px 10%;
+    text-align:center;
+    background: linear-gradient(135deg, #764ba2, #667eea);
+    color:white;
+}
+
+.newsletter input {
+    padding:10px;
+    width:250px;
+    border:none;
+    border-radius:20px;
+}
+
+.newsletter button {
+    padding:10px 20px;
+    border:none;
+    background:#111;
+    color:white;
+    border-radius:20px;
+    margin-left:10px;
+    cursor:pointer;
+}
+
+footer {
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Dr. Kang Si Yeon</h1>
+    <div>
+        <button class="toggle-btn" onclick="toggleDarkMode()">🌙</button>
+    </div>
+</header>
+
+<section class="hero">
+    <h2>Innovative & Creative Ideas</h2>
+    <p>Where classic thinking meets Gen Z creativity.</p>
+</section>
+
+<section class="blog">
+    <div class="post-card">
+        <h3>The Power of Bold Thinking</h3>
+        <p>Creativity begins when we challenge the ordinary and embrace new possibilities.</p>
+
+        <div class="comment-section">
+            <h4>Leave a Comment</h4>
+            <input type="text" id="name" placeholder="Your Name">
+            <textarea id="comment" placeholder="Your Comment"></textarea>
+            <button onclick="addComment()">Post Comment</button>
+
+            <div class="comments-list" id="commentsList"></div>
+        </div>
+    </div>
+</section>
+
+<section class="newsletter">
+    <h2>Subscribe to Newsletter</h2>
+    <p>Get innovative ideas directly to your inbox.</p>
+    <input type="email" id="email" placeholder="Enter your email">
+    <button onclick="subscribe()">Subscribe</button>
+</section>
+
+<footer>
+    <p>© 2026 Dr. Kang Si Yeon | All Rights Reserved</p>
+</footer>
+
+<script>
+function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+}
+
+function addComment() {
+    let name = document.getElementById("name").value;
+    let comment = document.getElementById("comment").value;
+
+    if(name && comment) {
+        let newComment = document.createElement("p");
+        newComment.innerHTML = "<strong>" + name + ":</strong> " + comment;
+        document.getElementById("commentsList").appendChild(newComment);
+
+        document.getElementById("name").value = "";
+        document.getElementById("comment").value = "";
+    }
+}
+
+function subscribe() {
+    let email = document.getElementById("email").value;
+    if(email) {
+        alert("Thank you for subscribing, Dr. Kang Si Yeon's reader!");
+        document.getElementById("email").value = "";
+    }
+}
+</script>
+
+</body>
+</html>
